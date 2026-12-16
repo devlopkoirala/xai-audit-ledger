@@ -1,0 +1,82 @@
+@startuml System Architecture
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam node {
+  BackgroundColor #001F5B
+  FontColor white
+  BorderColor #001F5B
+  FontStyle bold
+}
+
+skinparam component {
+  BackgroundColor #EEF2F7
+  BorderColor #001F5B
+  FontColor #333333
+}
+
+skinparam arrow {
+  Color #333333
+  FontSize 9
+  FontColor #333333
+}
+
+title XAI Audit Ledger — System Architecture
+
+actor "Bank Client\n(h1 / h2)" as client #2E86C1
+
+rectangle "Docker Network: 172.20.0.0/24" #EEF2F7 {
+
+  node "FastAPI Backend\n172.20.0.3:8000" as api #001F5B {
+    component "MLPipeline\n(XGBoost)" as ml #1A7A3C
+    component "SHAPExplainer\n+ LIMEExplainer" as shap #6C3483
+    component "routes.py\n(Orchestrator)" as routes #2E86C1
+  }
+
+  node "IPFS Node\n172.20.0.4:5001" as ipfs #00A699
+  node "Ethereum Node\n172.20.0.5:8545" as eth #E6A817
+  node "Ryu SDN Controller\n172.20.0.2:8080" as ryu #C0392B
+
+  rectangle "Mininet Topology (OpenFlow 1.3)" #FFE8E8 {
+    component "Switch s1" as s1 #C0392B
+    component "Switch s2" as s2 #C0392B
+    component "Switch s3" as s3 #C0392B
+  }
+
+}
+
+database "AuditLedger.sol\n(Ethereum Smart Contract)" as contract #E6A817
+
+client      --> api    : POST /api/v1/infer\nPOST /api/v1/verify
+routes      --> ml     : predict(features)
+routes      --> shap   : explain(features)
+routes      --> ipfs   : store(payload) / retrieve(cid)
+routes      --> eth    : record_explanation()\nverify_integrity()
+routes      --> ryu    : block_host()\nquarantine_host()
+
+eth         --> contract : recordExplanation()\nverifyIntegrity()
+
+ryu         --> s1 : OFPFlowMod\n(DROP priority 200)
+ryu         --> s2 : OFPFlowMod\n(DROP priority 200)
+ryu         --> s3 : OFPFlowMod\n(DROP priority 200)
+
+note right of ipfs
+  Content-Addressed Storage
+  CID derived from file hash
+  If payload changes → CID changes
+end note
+
+note right of contract
+  Write-Once
+  AlreadyRecorded revert
+  on duplicate inferenceId
+end note
+
+note bottom of ryu
+  Priority 200 overrides all static rules
+  Enforcement latency < 4 ms
+end note
+
+@enduml

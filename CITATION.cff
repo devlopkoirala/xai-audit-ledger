@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+title: >-
+  XAI Audit Ledger: SDN-Enforced Tamper-Evident Explainability
+  Pipeline for Financial AI
+type: software
+authors:
+  - family-names: Koirala
+    given-names: Bistrit
+    orcid: "https://orcid.org/0009-0004-5099-7424"
+  - family-names: Subedi
+    given-names: Ankit
+    orcid: "https://orcid.org/0009-0003-0196-3714"
+  - family-names: Tvaaritha
+    given-names: Dheeksha
+    orcid: "https://orcid.org/0009-0004-7449-5998"
+  - family-names: A
+    given-names: Niveditha
+    orcid: "https://orcid.org/0009-0004-0739-1726"
+  - family-names: Om
+    given-names: Ojaswi
+    orcid: "https://orcid.org/0009-0003-6196-8728"
+  - family-names: N
+    given-names: Priyanka
+  - family-names: R
+    given-names: Adaline Suji
+repository-code: "https://github.com/devlopkoirala/xai-audit-ledger"
+abstract: >-
+  Research prototype that binds per-inference SHAP explanations to an
+  Ethereum smart-contract audit ledger through IPFS content-addressed
+  storage, and drives OpenFlow/SDN enforcement rules from blockchain audit
+  state. Includes the Python/FastAPI backend, Solidity contract and Hardhat
+  tests, Ryu/Mininet SDN controller and scenarios, dataset download scripts,
+  trained models and evaluation artifacts for the IEEE-CIS Fraud Detection
+  and UCI South German Credit datasets.
+keywords:
+  - explainable AI
+  - SHAP
+  - LIME
+  - blockchain audit ledger
+  - smart contracts
+  - IPFS
+  - software-defined networking
+  - fraud detection
+  - tamper evidence
+license: MIT
+version: 1.0.0
+date-released: "2026-12-16"
+contact:
+  email: priyanka.n@vit.ac.in

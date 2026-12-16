@@ -1,0 +1,97 @@
+version: "3.9"
+
+services:
+  # ─── IPFS Node ─────────────────────────────────────────────────────────────
+  ipfs:
+    image: ipfs/kubo:v0.27.0
+    container_name: xai-ipfs
+    ports:
+      - "4001:4001"     # Swarm
+      - "5001:5001"     # API
+      - "8080:8080"     # Gateway
+    volumes:
+      - ipfs_data:/data/ipfs
+    environment:
+      - IPFS_PROFILE=server
+    networks:
+      xai_net:
+        ipv4_address: 172.20.0.4
+
+  # ─── Ethereum (Hardhat local node) ─────────────────────────────────────────
+  hardhat-node:
+    image: node:20-slim
+    container_name: xai-hardhat
+    working_dir: /app
+    command: >
+      sh -c "npm ci && npx hardhat node --hostname 0.0.0.0"
+    ports:
+      - "8545:8545"
+    volumes:
+      - ./contracts:/app
+    networks:
+      xai_net:
+        ipv4_address: 172.20.0.5
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8545 || true"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ─── Smart contract deployer (runs once then exits) ─────────────────────────
+  deploy-contracts:
+    image: node:20-slim
+    container_name: xai-deploy
+    working_dir: /app
+    command: >
+      sh -c "npm ci && npx hardhat run scripts/deploy.js --network localhost"
+    volumes:
+      - ./contracts:/app
+    environment:
+      - ETH_RPC_URL=http://hardhat-node:8545
+    networks:
+      - xai_net
+    depends_on:
+      hardhat-node:
+        condition: service_healthy
+
+  # ─── XAI Audit Ledger Backend API ─────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xai-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - IPFS_API_URL=/ip4/172.20.0.4/tcp/5001
+      - ETH_RPC_URL=http://hardhat-node:8545
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS:-}
+      - MODEL_TYPE=${MODEL_TYPE:-xgboost}
+      - MODEL_VERSION=${MODEL_VERSION:-XGBoost_v5_n600_d9_lr0.03_SPW_BehavFeats_Ensemble}
+      - DATASET_SNAPSHOT_ID=ieee_cis_fraud_2019
+      - CLASSIFICATION_THRESHOLD=0.1667
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+      - DEFAULT_ACCOUNT=${DEFAULT_ACCOUNT:-0x0000000000000000000000000000000000000001}
+    volumes:
+      - ./backend/ml/models:/app/backend/ml/models:ro
+    networks:
+      xai_net:
+        ipv4_address: 172.20.0.3
+    depends_on:
+      - ipfs
+      - hardhat-node
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ipfs_data:
+
+networks:
+  xai_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24

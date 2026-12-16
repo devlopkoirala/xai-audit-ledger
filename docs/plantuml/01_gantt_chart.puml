@@ -1,0 +1,48 @@
+@startgantt
+<style>
+ganttDiagram {
+  task {
+    FontColor white
+    FontSize 11
+    FontStyle bold
+  }
+  separator {
+    FontColor #001F5B
+    FontSize 10
+  }
+}
+</style>
+
+title XAI Audit Ledger — Project Gantt Chart (16 Weeks)
+
+Project starts 2026-01-05
+
+[Phase 1: Literature Review & Threat Model]   lasts 3 weeks   and is colored in #1A7A3C
+[Phase 2: Architecture & Formal Design]       lasts 3 weeks   and is colored in #00A699
+[Phase 3: Environment Setup]                  lasts 3 weeks   and is colored in #2E86C1
+[Phase 4: XAI + IPFS Integration]             lasts 3 weeks   and is colored in #6C3483
+[Phase 5: Blockchain Smart Contract]          lasts 3 weeks   and is colored in #E6A817
+[Phase 6: SDN Dynamic Enforcement]            lasts 3 weeks   and is colored in #D35400
+[Phase 7: Evaluation & Analysis]              lasts 3 weeks   and is colored in #C0392B
+[Phase 8: Manuscript & Report]                lasts 4 weeks   and is colored in #888888
+
+[Phase 1: Literature Review & Threat Model]   starts 2026-01-05
+[Phase 2: Architecture & Formal Design]       starts 2026-01-12
+[Phase 3: Environment Setup]                  starts 2026-01-26
+[Phase 4: XAI + IPFS Integration]             starts 2026-02-09
+[Phase 5: Blockchain Smart Contract]          starts 2026-02-16
+[Phase 6: SDN Dynamic Enforcement]            starts 2026-03-02
+[Phase 7: Evaluation & Analysis]              starts 2026-03-16
+[Phase 8: Manuscript & Report]                starts 2026-03-30
+
+-- Status --
+[Phase 1: Literature Review & Threat Model]   is 100% complete
+[Phase 2: Architecture & Formal Design]       is 100% complete
+[Phase 3: Environment Setup]                  is 100% complete
+[Phase 4: XAI + IPFS Integration]             is 100% complete
+[Phase 5: Blockchain Smart Contract]          is 100% complete
+[Phase 6: SDN Dynamic Enforcement]            is 100% complete
+[Phase 7: Evaluation & Analysis]              is 100% complete
+[Phase 8: Manuscript & Report]                is 70%  complete
+
+@endgantt

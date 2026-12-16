@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage tooling caches (committed evidence: coverage.xml,
+# contracts/coverage.json, contracts/gas-report.txt stay tracked)
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment / secrets
+.env
+*.env.local
+kaggle.json
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Node / Hardhat build outputs (contracts/coverage.json IS tracked as evidence)
+node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/coverage/
+contracts/deployed-address.json
+
+# Manuscript / paper material never belongs in this repository
+paper/
+*.pdf
+*.docx
+*.tex
+*.bib
+
+# Raw datasets that must not be redistributed (see data/README.md)
+data/ieee_cis/
+data/*.zip
+
+# IPFS runtime data
+ipfs_data/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/

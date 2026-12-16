@@ -1,0 +1,64 @@
+@startuml Use Case Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam usecase {
+  BackgroundColor #001F5B
+  BorderColor #001F5B
+  FontColor white
+  FontStyle bold
+}
+
+skinparam actor {
+  BackgroundColor #EEF2F7
+  BorderColor #001F5B
+  FontColor #001F5B
+  FontStyle bold
+}
+
+skinparam arrow {
+  Color #333333
+  FontSize 9
+}
+
+title XAI Audit Ledger — Use Case Diagram
+
+left to right direction
+
+actor "Bank Client\n(h1 / h2)"    as client  #2E86C1
+actor "Regulator /\nAuditor"      as reg     #1A7A3C
+actor "SDN Controller\n(Ryu)"     as sdn     #C0392B
+actor "Contract Owner"            as owner   #E6A817
+
+rectangle "XAI Audit Ledger System" {
+
+  usecase "Submit Transaction\n(POST /api/v1/infer)"        as UC1 #001F5B
+  usecase "Receive Explanation\n(shap_values, cid, tx_hash)" as UC2 #2E86C1
+  usecase "Verify Audit Record\n(POST /api/v1/verify)"      as UC3 #1A7A3C
+  usecase "Regulatory Replay\n(GET /api/v1/audit/{id})"     as UC4 #6C3483
+  usecase "Store Payload on IPFS\n(ipfs.store)"             as UC5 #00A699
+  usecase "Anchor Hash on Blockchain\n(recordExplanation)"  as UC6 #E6A817
+  usecase "Enforce Network Policy\n(block_host / quarantine)" as UC7 #C0392B
+  usecase "Register Model Version\n(registerModelVersion)"  as UC8 #D35400
+
+}
+
+client  --> UC1
+client  --> UC2
+reg     --> UC3
+reg     --> UC4
+sdn     --> UC7
+owner   --> UC8
+
+UC1 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<include>>
+UC3 ..> UC7 : <<extend>>\n[if tampered]
+UC8 ..> UC6 : <<include>>
+
+note "UC5 and UC6 are triggered\nautomatically by the system\nduring every inference" as N1
+UC5 .. N1
+UC6 .. N1
+
+@enduml

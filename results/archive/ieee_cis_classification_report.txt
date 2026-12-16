@@ -1,0 +1,96 @@
+======================================================================
+XAI Audit Ledger — IEEE-CIS Fraud Detection Evaluation Report
+======================================================================
+
+RANDOM FOREST (Baseline)
+----------------------------------------
+  model                 : RandomForest
+  threshold             : 0.5
+  auc_roc               : 0.9996
+  auc_pr                : 0.9939
+  f1                    : 0.9784
+  precision             : 0.9855
+  recall                : 0.9714
+  n_test                : 2000
+  n_fraud               : 70
+  fraud_rate            : 0.035
+
+              precision    recall  f1-score   support
+
+           0     0.9990    0.9995    0.9992      1930
+           1     0.9855    0.9714    0.9784        70
+
+    accuracy                         0.9985      2000
+   macro avg     0.9922    0.9855    0.9888      2000
+weighted avg     0.9985    0.9985    0.9985      2000
+
+Confusion matrix:
+[[1929, 1], [2, 68]]
+
+XGBOOST (Primary)
+----------------------------------------
+  model                 : XGBoost
+  threshold             : 0.5
+  auc_roc               : 0.9992
+  auc_pr                : 0.9911
+  f1                    : 0.9784
+  precision             : 0.9855
+  recall                : 0.9714
+  n_test                : 2000
+  n_fraud               : 70
+  fraud_rate            : 0.035
+
+              precision    recall  f1-score   support
+
+           0     0.9990    0.9995    0.9992      1930
+           1     0.9855    0.9714    0.9784        70
+
+    accuracy                         0.9985      2000
+   macro avg     0.9922    0.9855    0.9888      2000
+weighted avg     0.9985    0.9985    0.9985      2000
+
+Confusion matrix:
+[[1929, 1], [2, 68]]
+
+FEATURES USED
+----------------------------------------
+  TransactionAmt
+  card1
+  card2
+  card3
+  card5
+  addr1
+  addr2
+  dist1
+  dist2
+  C1
+  C2
+  C3
+  C4
+  C5
+  C6
+  C7
+  C8
+  C9
+  C10
+  C11
+  C12
+  C13
+  C14
+  D1
+  D2
+  D3
+  D4
+  D10
+  D15
+  V95
+  V96
+  V97
+  V98
+  V99
+  V100
+  V126
+  V127
+  V128
+  V129
+  V130

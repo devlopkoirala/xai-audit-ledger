@@ -1,0 +1,137 @@
+@startuml Class Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+
+skinparam class {
+  BackgroundColor #EEF2F7
+  HeaderBackgroundColor #001F5B
+  BorderColor #001F5B
+  FontColor #333333
+  HeaderFontColor white
+  HeaderFontStyle bold
+  AttributeFontSize 9
+  AttributeFontColor #333333
+}
+
+skinparam arrow {
+  Color #555555
+  FontSize 8
+  FontColor #555555
+}
+
+title XAI Audit Ledger — Class Diagram (Backend)
+
+class MLPipeline {
+  - model: XGBClassifier
+  - feature_names: List[str]
+  - model_version: str
+  - model_hash: str
+  - threshold: float
+  --
+  + predict(features: Dict) : Tuple[int, float]
+  + build_audit_payload(...) : Dict
+  - _load_ieee_cis_ensemble() : Tuple
+  - _features_to_array(features) : ndarray
+}
+
+class SHAPExplainer {
+  - model: Any
+  - feature_names: List[str]
+  - _explainer: TreeExplainer
+  --
+  + explain(features: Dict) : Dict[str, float]
+  - _get_explainer() : TreeExplainer
+}
+
+class LIMEExplainer {
+  - model: Any
+  - feature_names: List[str]
+  - num_samples: int
+  --
+  + explain(features: Dict) : Dict[str, float]
+  - _get_explainer() : LimeTabularExplainer
+}
+
+class IPFSClient {
+  - api_url: str
+  - _client: ipfshttpclient
+  --
+  + store(payload: Dict) : str
+  + retrieve(cid: str) : Dict
+  - _get_client() : Any
+}
+
+class BlockchainClient {
+  - default_account: str
+  - _w3: Web3
+  - _contract: Contract
+  --
+  + record_explanation(...) : str
+  + get_audit_record(id: str) : Dict
+  + verify_integrity(id, payload) : bool
+  + register_model_version(v, h) : str
+  - _send_tx(fn) : str
+}
+
+class SDNControllerClient {
+  - base_url: str
+  - _enabled: bool
+  --
+  + block_host(ip, id, reason) : Dict
+  + quarantine_host(ip, score) : Dict
+  + unblock_host(ip: str) : Dict
+  + get_blocked_hosts() : List
+  + is_healthy() : bool
+}
+
+class "AuditLedger\n(Solidity)" as AuditLedger {
+  - _records: mapping(string => AuditRecord)
+  - _exists: mapping(string => bool)
+  - _inferenceIds: string[]
+  - _modelRegistry: mapping(string => bytes32)
+  --
+  + recordExplanation(...) : void
+  + getAuditRecord(id) : AuditRecord
+  + verifyIntegrity(id, hash) : bool
+  + checkIntegrity(id, hash) : bool
+  + registerModelVersion(v, h) : void
+  + totalRecords() : uint256
+}
+
+class "APIRouter\n(routes.py)" as Router {
+  - FRAUD_QUARANTINE_THRESHOLD: float
+  --
+  + infer(request, http_request) : InferenceResponse
+  + verify(request, http_request) : VerifyResponse
+  + get_audit(inference_id) : AuditRecord
+  + get_sdn_blocks() : Dict
+}
+
+' Relationships
+Router --> MLPipeline       : uses
+Router --> SHAPExplainer    : uses
+Router --> LIMEExplainer    : uses
+Router --> IPFSClient       : uses
+Router --> BlockchainClient : uses
+Router --> SDNControllerClient : uses
+
+SHAPExplainer  --> MLPipeline : depends on
+LIMEExplainer  --> MLPipeline : depends on
+
+BlockchainClient --> AuditLedger : calls via\nWeb3.py ABI
+
+note top of Router
+  routes.py is the sole orchestrator.
+  All other classes are independently
+  testable with no cross-dependencies.
+end note
+
+note bottom of AuditLedger
+  Deployed on Ethereum (Hardhat / Sepolia)
+  Write-once: AlreadyRecorded revert
+  on duplicate inferenceId
+end note
+
+@enduml

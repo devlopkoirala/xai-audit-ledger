@@ -1,0 +1,8 @@
+{
+  "n_integrity_runs": 500,
+  "integrity_failures": 0,
+  "integrity_pass_rate": 1.0,
+  "dod_met": true,
+  "tamper_tpr": 1.0,
+  "tamper_fpr": 0.0
+}

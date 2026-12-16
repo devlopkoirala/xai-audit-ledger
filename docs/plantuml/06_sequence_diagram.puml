@@ -1,0 +1,125 @@
+@startuml Sequence Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+
+skinparam participant {
+  BackgroundColor #001F5B
+  BorderColor #001F5B
+  FontColor white
+  FontStyle bold
+}
+
+skinparam sequence {
+  ArrowColor #333333
+  ArrowFontSize 9
+  ArrowFontColor #333333
+  LifeLineBorderColor #AAAAAA
+  LifeLineBackgroundColor #EEF2F7
+  DividerBackgroundColor #EEF2F7
+  DividerFontColor #001F5B
+  DividerFontStyle bold
+  GroupBackgroundColor #F0F8FF
+  GroupBorderColor #2E86C1
+  GroupFontColor #001F5B
+}
+
+title XAI Audit Ledger — Sequence Diagram
+
+participant "Client"              as C   #2E86C1
+participant "FastAPI\nroutes.py"  as API #001F5B
+participant "MLPipeline\n+ SHAP"  as ML  #1A7A3C
+participant "IPFSClient"          as IPFS #00A699
+participant "BlockchainClient"    as BC  #E6A817
+participant "SDNClient"           as SDN #C0392B
+participant "AuditLedger\n.sol"   as SOL #D35400
+
+== Inference Flow — POST /api/v1/infer ==
+
+C   -> API : POST /infer\n{ features: { TransactionAmt, card1, C1, ... } }
+activate API #001F5B
+
+API -> ML  : pipeline.predict(features)
+activate ML #1A7A3C
+ML --> API : prediction=1, fraud_score=0.5007
+deactivate ML
+
+API -> ML  : shap_exp.explain(features)
+activate ML #6C3483
+ML --> API : shap_values { feature: float, ... }
+deactivate ML
+
+alt fraud_score >= 0.9 (quarantine threshold)
+  API -> SDN : sdn.quarantine_host(client_ip, fraud_score)
+  activate SDN #C0392B
+  SDN --> API : { status: "quarantined" }
+  deactivate SDN
+end
+
+API -> ML  : pipeline.build_audit_payload(\n  features, prediction, proba,\n  shap_values, uploader_address\n)
+activate ML #E6A817
+ML --> API : payload { 17 fields + payload_hash (SHA-256) }
+deactivate ML
+
+API -> IPFS : ipfs.store(payload)
+activate IPFS #00A699
+IPFS --> API : cid = "QmX7b9fK2mN..."
+deactivate IPFS
+
+API -> BC  : blockchain.record_explanation(\n  inferenceId, cid, payloadHash,\n  modelVersion, modelHash\n)
+activate BC #E6A817
+BC  -> SOL : recordExplanation(\n  inferenceId, cid, payloadHash, ...\n)
+activate SOL #D35400
+SOL --> BC : tx_hash\n[write-once, AlreadyRecorded revert\nif duplicate inferenceId]
+deactivate SOL
+BC  --> API : tx_hash
+deactivate BC
+
+API --> C  : InferenceResponse {\n  inference_id, prediction,\n  fraud_score, shap_values,\n  cid, tx_hash, payload_hash\n}
+deactivate API
+
+== Verification Flow — POST /api/v1/verify ==
+
+C   -> API : POST /verify\n{ inference_id }
+activate API #001F5B
+
+API -> BC  : blockchain.get_audit_record(inference_id)
+activate BC #E6A817
+BC  -> SOL : getAuditRecord(inferenceId)
+activate SOL #D35400
+SOL --> BC : { cid, payloadHash, modelVersion, ... }
+deactivate SOL
+BC  --> API : stored record { cid, stored_hash }
+deactivate BC
+
+API -> IPFS : ipfs.retrieve(cid)
+activate IPFS #00A699
+IPFS --> API : payload JSON (17 fields)
+deactivate IPFS
+
+API -> BC  : blockchain.verify_integrity(\n  inference_id, payload\n)
+activate BC #E6A817
+note right of BC
+  Recomputes SHA-256 of payload
+  Compares with stored payloadHash
+end note
+BC  --> API : is_valid = True / False
+deactivate BC
+
+alt is_valid == False (tamper detected)
+  API -> SDN : sdn.block_host(\n  client_ip,\n  inference_id,\n  reason="integrity_failure"\n)
+  activate SDN #C0392B
+  note right of SDN
+    Ryu installs OpenFlow DROP rule
+    priority=200 on ALL switches
+    Enforcement latency < 4 ms
+  end note
+  SDN --> API : { status: "blocked" }
+  deactivate SDN
+end
+
+API --> C  : VerifyResponse {\n  is_valid,\n  stored_hash,\n  cid\n}
+deactivate API
+
+@enduml

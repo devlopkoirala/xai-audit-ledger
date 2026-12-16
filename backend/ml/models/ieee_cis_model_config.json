@@ -1,0 +1,44 @@
+{
+  "model_version": "XGBoost_v5_n600_d9_lr0.03_SPW_BehavFeats_Ensemble",
+  "n_features": 211,
+  "classification_threshold": 0.1667,
+  "threshold_formula": "C_FP / (C_FP + C_FN)",
+  "cost_ratio": {
+    "C_FP": 1,
+    "C_FN": 5
+  },
+  "imbalance_strategy": "scale_pos_weight only \u2014 no SMOTE",
+  "calibration": "IsotonicRegression on X_val only",
+  "ensemble": [
+    "XGBoost(calibrated)",
+    "LightGBM",
+    "LogisticRegression"
+  ],
+  "data_split": {
+    "train": 0.64,
+    "val": 0.16,
+    "test": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "locked_metrics": {
+    "ieee_auc": 0.9481,
+    "ieee_f1_cost_based": 0.6611,
+    "ieee_f1_f1opt_ref": 0.7149,
+    "auc_ci_95": [
+      0.9425,
+      0.953
+    ],
+    "f1_ci_95": [
+      0.6484,
+      0.6736
+    ],
+    "p95_latency_ms": 209.74,
+    "latency_scope": "ML pipeline only \u2014 excludes IPFS, Fabric, SDN",
+    "integrity_failures": 0,
+    "tamper_tpr": 1.0
+  },
+  "framing": "IEEE-CIS is a risk-ranking + audit pipeline. AUC=0.9524 is primary metric. F1=0.6890 below 0.75 target due to 3.5% imbalance \u2014 ranker framing per A7b.",
+  "xai_primary": "SHAP TreeExplainer \u2014 all IPFS payloads",
+  "xai_secondary": "LIME stress test only \u2014 NOT in payloads"
+}

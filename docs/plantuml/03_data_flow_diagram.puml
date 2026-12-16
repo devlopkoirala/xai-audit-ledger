@@ -1,0 +1,72 @@
+@startuml Data Flow Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam activity {
+  BackgroundColor #001F5B
+  BorderColor #001F5B
+  FontColor white
+  FontStyle bold
+  ArrowColor #333333
+  ArrowFontSize 9
+}
+
+skinparam activityDiamond {
+  BackgroundColor #E6A817
+  BorderColor #001F5B
+  FontColor #333333
+}
+
+title XAI Audit Ledger — Data Flow Diagram
+
+|#EEF2F7| Inference Flow\n(POST /api/v1/infer)|
+start
+:#2E86C1: **Step 1**\nClient sends transaction\n{ features: TransactionAmt, card1, C1, ... };
+
+:#001F5B: **Step 2**\nFastAPI validates InferenceRequest\n(Pydantic schema);
+
+:#1A7A3C: **Step 3**\nXGBoost MLPipeline\npipeline.predict(features)\n→ prediction, fraud_score;
+
+:#6C3483: **Step 4**\nSHAP TreeExplainer\nshap_exp.explain(features)\n→ shap_values {feature: float};
+
+diamond "fraud_score ≥ 0.9?" as fraud_check
+-> yes;
+
+:#C0392B: **SDN Pre-emptive Quarantine**\nsdn.quarantine_host(client_ip)\n→ OpenFlow DROP priority 200;
+
+-> ;
+
+fraud_check -> no;
+
+:#E6A817: **Step 5**\npipeline.build_audit_payload()\n17-field JSON assembled\nSHA-256 payload_hash computed;
+
+:#00A699: **Step 6**\nipfs.store(payload)\n→ CID (content identifier);
+
+:#E6A817: **Step 7**\nblockchain.record_explanation(\n  inferenceId, CID, payloadHash,\n  modelVersion, modelHash\n)\n→ tx_hash (write-once);
+
+:#2E86C1: **Response to Client**\nInferenceResponse {\n  inference_id, prediction,\n  fraud_score, shap_values,\n  cid, tx_hash, payload_hash\n};
+stop
+
+|#F0FFF0| Verification Flow\n(POST /api/v1/verify)|
+start
+:#2E86C1: **Step 1**\nClient sends\n{ inference_id };
+
+:#E6A817: **Step 2**\nblockchain.get_audit_record(id)\n→ { cid, stored_hash };
+
+:#00A699: **Step 3**\nipfs.retrieve(cid)\n→ full 17-field payload;
+
+:#6C3483: **Step 4**\nRecompute SHA-256\nhashlib.sha256(payload)\n→ computed_hash;
+
+diamond "stored_hash\n== computed_hash?" as check
+
+check -> yes;
+:#1A7A3C: **PASS**\nis_valid = True\nReturn VerifyResponse;
+stop
+
+check -> no;
+:#C0392B: **TAMPER DETECTED**\nis_valid = False\nsdn.block_host(client_ip)\n→ OpenFlow DROP priority 200\n→ Enforcement < 4 ms;
+stop
+
+@enduml

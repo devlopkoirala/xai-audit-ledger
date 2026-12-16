@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-08-18T00:04:57",
+  "conditions": [
+    {
+      "label": "Model-only (no audit)",
+      "n_runs": 500,
+      "errors": 0,
+      "throughput_rpm": 10890.7,
+      "latency": {
+        "p50_ms": 4.921549996652175,
+        "p95_ms": 9.602494995488081,
+        "p99_ms": 17.78520699604996,
+        "mean_ms": 5.504844599810895
+      },
+      "cpu_mean_pct": 61.9,
+      "mem_mean_mb": 170.9,
+      "mem_max_mb": 171.0
+    },
+    {
+      "label": "Model+SHAP (no audit)",
+      "n_runs": 500,
+      "errors": 0,
+      "throughput_rpm": 528.2,
+      "latency": {
+        "p50_ms": 97.79085000627674,
+        "p95_ms": 128.78154999707476,
+        "p99_ms": 177.10390899897888,
+        "mean_ms": 113.60112239967566
+      },
+      "cpu_mean_pct": 50.1,
+      "mem_mean_mb": 318.7,
+      "mem_max_mb": 343.1
+    }
+  ],
+  "overhead": {
+    "throughput_drop_pct": 95.1,
+    "p50_overhead_ms": 92.87,
+    "p95_overhead_ms": 119.18,
+    "mem_overhead_mb": 147.8
+  }
+}

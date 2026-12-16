@@ -1,0 +1,273 @@
+{
+  "ieee": {
+    "model": "XGBoost_v2.0",
+    "dataset": "IEEE-CIS Fraud Detection",
+    "auc": 0.9524,
+    "auc_ci": [
+      0.9484,
+      0.9560
+    ],
+    "f1_cost_based": 0.6890,
+    "f1_ci": [
+      0.6769,
+      0.7004
+    ],
+    "f1_f1_optimal": 0.7095,
+    "cost_ratio": {
+      "C_FP": 1,
+      "C_FN": 5,
+      "threshold_formula": "C_FP/(C_FP+C_FN)=0.1667"
+    },
+    "pr_auc": 0.7422,
+    "optimal_threshold": 0.1667,
+    "rf_baseline": {
+      "auc": 0.9221,
+      "f1": 0.5719
+    },
+    "features": 226,
+    "payloads": 10000,
+    "top_15_features": [
+      {
+        "Feature": "c1_fraud_rate",
+        "Mean_SHAP": 0.9924542903900146
+      },
+      {
+        "Feature": "c1_tx_count",
+        "Mean_SHAP": 0.7242436408996582
+      },
+      {
+        "Feature": "C13",
+        "Mean_SHAP": 0.3081006407737732
+      },
+      {
+        "Feature": "C1",
+        "Mean_SHAP": 0.21697397530078888
+      },
+      {
+        "Feature": "C14",
+        "Mean_SHAP": 0.1851149946451187
+      },
+      {
+        "Feature": "V70",
+        "Mean_SHAP": 0.15247423946857452
+      },
+      {
+        "Feature": "D1",
+        "Mean_SHAP": 0.13978256285190582
+      },
+      {
+        "Feature": "TransactionDT",
+        "Mean_SHAP": 0.13592426478862762
+      },
+      {
+        "Feature": "D15",
+        "Mean_SHAP": 0.11920953541994095
+      },
+      {
+        "Feature": "TransactionAmt",
+        "Mean_SHAP": 0.1167500764131546
+      },
+      {
+        "Feature": "C2",
+        "Mean_SHAP": 0.1109456941485405
+      },
+      {
+        "Feature": "c1_mean_amt",
+        "Mean_SHAP": 0.10547114163637161
+      },
+      {
+        "Feature": "c1_std_amt",
+        "Mean_SHAP": 0.10166047513484955
+      },
+      {
+        "Feature": "D4",
+        "Mean_SHAP": 0.10139544308185577
+      },
+      {
+        "Feature": "addr1",
+        "Mean_SHAP": 0.10029435157775879
+      }
+    ],
+    "confusion_matrix": [
+      [
+        112385,
+        1590
+      ],
+      [
+        1125,
+        3008
+      ]
+    ]
+  },
+  "sgc": {
+    "model": "XGBoost_v2.0+SMOTE",
+    "dataset": "South German Credit",
+    "auc": 0.8236,
+    "f1": 0.8521,
+    "optimal_threshold": 0.6247,
+    "rf_baseline": {
+      "auc": 0.8164,
+      "f1": 0.8766
+    },
+    "features": 20,
+    "payloads": 200,
+    "fairness_audit": {
+      "subgroups": [
+        {
+          "group": "Young(<=25)",
+          "label": "age",
+          "n": 37,
+          "auc": 0.7797619047619048,
+          "tpr": 0.75,
+          "fpr": 0.2857142857142857,
+          "precision": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "caveat": ""
+        },
+        {
+          "group": "Mid(26-35)",
+          "label": "age",
+          "n": 85,
+          "auc": 0.816166883963494,
+          "tpr": 0.7966101694915254,
+          "fpr": 0.34615384615384615,
+          "precision": 0.8392857142857143,
+          "f1": 0.8173913043478261,
+          "caveat": ""
+        },
+        {
+          "group": "Senior(36-50)",
+          "label": "age",
+          "n": 61,
+          "auc": 0.8745098039215686,
+          "tpr": 0.9019607843137255,
+          "fpr": 0.5,
+          "precision": 0.9019607843137255,
+          "f1": 0.9019607843137255,
+          "caveat": ""
+        },
+        {
+          "group": "Elder(51+)",
+          "label": "age",
+          "n": 17,
+          "auc": 0.5476190476190477,
+          "tpr": 0.9285714285714286,
+          "fpr": 1.0,
+          "precision": 0.8125,
+          "f1": 0.8666666666666666,
+          "caveat": " \u26a0 n<30"
+        },
+        {
+          "group": "Status=1",
+          "label": "sex",
+          "n": 13,
+          "auc": 0.6818181818181818,
+          "tpr": 0.6363636363636364,
+          "fpr": 0.5,
+          "precision": 0.875,
+          "f1": 0.7368421052631579,
+          "caveat": " \u26a0 n<30"
+        },
+        {
+          "group": "Status=2",
+          "label": "sex",
+          "n": 62,
+          "auc": 0.8792735042735043,
+          "tpr": 0.8611111111111112,
+          "fpr": 0.23076923076923078,
+          "precision": 0.8378378378378378,
+          "f1": 0.8493150684931507,
+          "caveat": ""
+        },
+        {
+          "group": "Status=3",
+          "label": "sex",
+          "n": 106,
+          "auc": 0.8197115384615385,
+          "tpr": 0.8625,
+          "fpr": 0.46153846153846156,
+          "precision": 0.8518518518518519,
+          "f1": 0.8571428571428572,
+          "caveat": ""
+        },
+        {
+          "group": "Status=4",
+          "label": "sex",
+          "n": 19,
+          "auc": 0.6282051282051282,
+          "tpr": 0.8461538461538461,
+          "fpr": 0.6666666666666666,
+          "precision": 0.7333333333333333,
+          "f1": 0.7857142857142856,
+          "caveat": " \u26a0 n<30"
+        }
+      ]
+    },
+    "top_10_features": [
+      {
+        "Feature": "status",
+        "Mean_SHAP": 0.20369912683963776
+      },
+      {
+        "Feature": "credit_history",
+        "Mean_SHAP": 0.09566497057676315
+      },
+      {
+        "Feature": "savings",
+        "Mean_SHAP": 0.08665970712900162
+      },
+      {
+        "Feature": "duration",
+        "Mean_SHAP": 0.07920773327350616
+      },
+      {
+        "Feature": "amount",
+        "Mean_SHAP": 0.05300118401646614
+      },
+      {
+        "Feature": "purpose",
+        "Mean_SHAP": 0.03136303275823593
+      },
+      {
+        "Feature": "installment_rate",
+        "Mean_SHAP": 0.030485453084111214
+      },
+      {
+        "Feature": "age",
+        "Mean_SHAP": 0.025055939331650734
+      },
+      {
+        "Feature": "employment_duration",
+        "Mean_SHAP": 0.023751981556415558
+      },
+      {
+        "Feature": "property",
+        "Mean_SHAP": 0.020070774480700493
+      }
+    ],
+    "confusion_matrix": [
+      [
+        37,
+        23
+      ],
+      [
+        22,
+        118
+      ]
+    ]
+  },
+  "phase4_dod": {
+    "integrity_runs": 500,
+    "integrity_failures": 0,
+    "dod_met": true,
+    "p50_ms": 152.24,
+    "p95_ms": 163.82,
+    "p99_ms": 371.64,
+    "p95_below_2000ms": true,
+    "schema_validated": true,
+    "shap_computed": true,
+    "lime_computed": true,
+    "baseline_comparison": true,
+    "bootstrap_ci": true
+  }
+}

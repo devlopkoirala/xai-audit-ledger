@@ -1,0 +1,32 @@
+{
+  "A_full_native_spw": {
+    "auc": 0.9393,
+    "f1": 0.6398,
+    "threshold": 0.86801
+  },
+  "B_smote_tomek": {
+    "auc": 0.929,
+    "f1": 0.6038,
+    "threshold": 0.428877
+  },
+  "C_no_behav_feats": {
+    "auc": 0.9258,
+    "f1": 0.5898,
+    "threshold": 0.843382
+  },
+  "D_no_spw": {
+    "auc": 0.94,
+    "f1": 0.661,
+    "threshold": 0.255442
+  },
+  "E_weak_reg": {
+    "auc": 0.9387,
+    "f1": 0.644,
+    "threshold": 0.86593
+  },
+  "F_ensemble": {
+    "auc": 0.914,
+    "f1": 0.1518,
+    "threshold": 0.166667
+  }
+}
