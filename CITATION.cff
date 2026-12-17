@@ -27,6 +27,8 @@ authors:
   - family-names: R
     given-names: Adaline Suji
 repository-code: "https://github.com/devlopkoirala/xai-audit-ledger"
+doi: "10.5281/zenodo.25315150"
+url: "https://zenodo.org/records/25315150"
 abstract: >-
   Research prototype that binds per-inference SHAP explanations to an
   Ethereum smart-contract audit ledger through IPFS content-addressed
