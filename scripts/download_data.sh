@@ -74,7 +74,7 @@ get_south_german_credit() {
         fi
     done
     find "$dest" -mindepth 1 -type d -exec rm -rf {} + 2>/dev/null || true
-    echo "South German Credit extracted to $dest (CC BY 4.0 - see ATTRIBUTION.md)."
+    echo "South German Credit extracted to $dest (CC BY 4.0 - see data/ATTRIBUTION.md)."
 }
 
 if [[ "$ONLY" == "all" || "$ONLY" == "ieee" ]]; then get_ieee_cis; fi

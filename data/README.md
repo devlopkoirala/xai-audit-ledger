@@ -8,7 +8,7 @@ obtain it, and what is (and is not) committed to this repository.
 | Path | Contents | Committed? |
 |------|----------|------------|
 | `data/ieee_cis/` | IEEE-CIS Fraud Detection raw CSVs (`train_transaction.csv`, optionally `train_identity.csv`) | **No** — download yourself (see below) |
-| `data/south_german_credit/` | UCI South German Credit raw data (`SouthGermanCredit.asc`), coding table and loader script | **Yes** (CC BY 4.0, see `data/south_german_credit/ATTRIBUTION.md`) |
+| `data/south_german_credit/` | UCI South German Credit raw data (`SouthGermanCredit.asc`), coding table and loader script | **Yes** (CC BY 4.0, see `data/ATTRIBUTION.md`) |
 | `backend/ml/models/` | Trained model files derived from both datasets | Yes (no raw rows) |
 | `results/` | Derived evaluation artifacts (metrics, latency logs, SHAP/LIME summaries, tamper set) | Yes (no raw rows) |
 
@@ -56,7 +56,7 @@ distributed under **CC BY 4.0**. The raw files are committed under
 - `read_SouthGermanCredit.R` — the author's reference loading/recoding script,
   retained verbatim for provenance.
 
-Attribution and licence details: `data/south_german_credit/ATTRIBUTION.md`.
+Attribution and licence details: `data/ATTRIBUTION.md`.
 A download script is also bundled (`scripts/download_data.ps1` / `.sh` fetch both
 datasets) if you prefer to re-fetch the UCI archive yourself.
 

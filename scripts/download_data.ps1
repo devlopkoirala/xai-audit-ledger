@@ -87,7 +87,7 @@ function Get-SouthGermanCredit {
     }
     # Remove any nested extraction leftovers.
     Get-ChildItem -Path $Dest -Directory | Remove-Item -Recurse -Force
-    Write-Host "South German Credit extracted to $Dest (CC BY 4.0 - see ATTRIBUTION.md)."
+    Write-Host "South German Credit extracted to $Dest (CC BY 4.0 - see data/ATTRIBUTION.md)."
 }
 
 if ($Only -in @("all", "ieee")) { Get-IeeeCis }

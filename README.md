@@ -140,7 +140,7 @@ See `data/README.md` for full details, licences and attribution.
   (Linux) to populate `data/ieee_cis/` (git-ignored). Without it, training scripts
   fall back to synthetic data so every code path stays runnable.
 - **UCI South German Credit (secondary)** — CC BY 4.0; the raw files are committed
-  under `data/south_german_credit/` with `ATTRIBUTION.md`.
+  under `data/south_german_credit/`, with attribution in `data/ATTRIBUTION.md`.
 
 ## Reproduction map
 
@@ -195,8 +195,9 @@ docs/           technical documentation (architecture, schema, evaluation result
 
 ## Licence
 
-MIT — see `LICENSE`. The South German Credit files under `data/south_german_credit/`
-are CC BY 4.0 and keep that licence; the IEEE-CIS dataset is not redistributed.
+MIT — see `LICENSE`. The South German Credit data files under `data/south_german_credit/`
+are CC BY 4.0 and keep that licence (attribution in `data/ATTRIBUTION.md`); the
+IEEE-CIS dataset is not redistributed.
 
 ## Citation
 
